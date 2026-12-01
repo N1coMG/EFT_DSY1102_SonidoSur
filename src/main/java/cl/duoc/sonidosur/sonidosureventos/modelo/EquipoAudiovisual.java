@@ -66,5 +66,5 @@ public abstract class EquipoAudiovisual {
 
     public abstract String getTipo();
 
-    public abstract double calcularCostoArriendo
+    public abstract double calcularCostoArriendo();
 }
