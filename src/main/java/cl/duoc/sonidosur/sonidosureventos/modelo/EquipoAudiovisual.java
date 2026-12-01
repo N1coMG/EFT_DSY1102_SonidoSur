@@ -25,6 +25,9 @@ public abstract class EquipoAudiovisual {
     }
 
     public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
+        }
         this.id = id;
     }
 
@@ -33,7 +36,10 @@ public abstract class EquipoAudiovisual {
     }
 
     public void setCodigo(String codigo) {
-        this.codigo = codigo;
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código no puede estar vacío.");
+        }
+        this.codigo = codigo.trim();
     }
 
     public int getDiasArriendo() {
@@ -41,6 +47,9 @@ public abstract class EquipoAudiovisual {
     }
 
     public void setDiasArriendo(int diasArriendo) {
+        if (diasArriendo < 1 || diasArriendo > 15){
+            throw new IllegalArgumentException("Los dias de arriendo deben estar entre 1 y 15");
+        }
         this.diasArriendo = diasArriendo;
     }
 
@@ -49,6 +58,13 @@ public abstract class EquipoAudiovisual {
     }
 
     public void setCantidad(int cantidad) {
+        if (cantidad < 1 || cantidad > 20) {
+            throw new IllegalArgumentException("La cantidad debe estar entre 1 y 20");
+        }
         this.cantidad = cantidad;
     }
+
+    public abstract String getTipo();
+
+    public abstract double calcularCostoArriendo
 }
