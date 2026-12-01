@@ -2,6 +2,7 @@ package cl.duoc.sonidosur.sonidosureventos.modelo;
 
 public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEvento {
 
+
     @Override
     public String getTipo() {
         return "";
