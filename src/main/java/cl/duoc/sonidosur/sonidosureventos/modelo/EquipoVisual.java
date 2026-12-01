@@ -12,18 +12,19 @@ public class EquipoVisual extends EquipoAudiovisual {
     private String tipoCable;
 
     public EquipoVisual(int id, String codigo, int diasArriendo, int cantidad,
-                        double pulgadas, String tipoCable, String estado) {
-        super(id, codigo, diasArriendo, cantidad, estado);
+                        double pulgadas, String tipoCable, String estado, int idCliente) {
+        super(id, codigo, diasArriendo, cantidad, estado, idCliente);
         setPulgadas(pulgadas);
         setTipoCable(tipoCable);
     }
 
     public EquipoVisual(String codigo, int diasArriendo, int cantidad,
-                        double pulgadas, String tipoCable, String estado) {
-        super(codigo, diasArriendo, cantidad, estado);
+                        double pulgadas, String tipoCable, String estado, int idCliente) {
+        super(codigo, diasArriendo, cantidad, estado, idCliente);
         setPulgadas(pulgadas);
         setTipoCable(tipoCable);
     }
+
 
     public double getPulgadas() {
         return pulgadas;

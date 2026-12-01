@@ -11,20 +11,23 @@ public abstract class EquipoAudiovisual {
     private int diasArriendo;
     private int cantidad;
     private String estado;
+    private int idCliente;
 
-    public EquipoAudiovisual(int id, String codigo, int diasArriendo, int cantidad, String estado) {
+    public EquipoAudiovisual(int id, String codigo, int diasArriendo, int cantidad, String estado, int idCliente) {
         setId(id);
         setCodigo(codigo);
         setDiasArriendo(diasArriendo);
         setCantidad(cantidad);
         setEstado(estado);
+        setIdCliente(idCliente);
     }
 
-    public EquipoAudiovisual(String codigo, int diasArriendo, int cantidad, String estado) {
+    public EquipoAudiovisual(String codigo, int diasArriendo, int cantidad, String estado, int idCliente) {
         setCodigo(codigo);
         setDiasArriendo(diasArriendo);
         setCantidad(cantidad);
         setEstado(estado);
+        setIdCliente(idCliente);
     }
 
     public int getId() {
@@ -84,6 +87,17 @@ public abstract class EquipoAudiovisual {
             throw new IllegalArgumentException("Estado debe ser REGISTRADO, ARRENDADO o DEVUELTO");
         }
         this.estado = arreglo;
+    }
+
+    public int getIdCliente() {
+        return idCliente;
+    }
+
+    public void setIdCliente(int idCliente) {
+        if (idCliente <= 0) {
+            throw new IllegalArgumentException("El ID del cliente debe ser mayor que 0.");
+        }
+        this.idCliente = idCliente;
     }
 
     public abstract double calcularGama();

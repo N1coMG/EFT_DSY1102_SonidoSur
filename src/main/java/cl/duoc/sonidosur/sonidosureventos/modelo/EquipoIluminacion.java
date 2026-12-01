@@ -9,16 +9,16 @@ public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEv
     private boolean requiereOperador;
 
     public EquipoIluminacion(int id, String codigo, int diasArriendo, int cantidad,
-                             String estado, int focos, boolean usaDmx, boolean requiereOperador) {
-        super(id, codigo, diasArriendo, cantidad, estado);
+                             String estado, int idCliente, int focos, boolean usaDmx, boolean requiereOperador) {
+        super(id, codigo, diasArriendo, cantidad, estado, idCliente);
         setFocos(focos);
         this.usaDmx = usaDmx;
         this.requiereOperador = requiereOperador;
     }
 
-    public EquipoIluminacion(String codigo, int diasArriendo, int cantidad, String estado,
+    public EquipoIluminacion(String codigo, int diasArriendo, int cantidad, String estado, int idCliente,
                              int focos, boolean usaDmx, boolean requiereOperador) {
-        super(codigo, diasArriendo, cantidad, estado);
+        super(codigo, diasArriendo, cantidad, estado, idCliente);
         setFocos(focos);
         this.usaDmx = usaDmx;
         this.requiereOperador = requiereOperador;

@@ -9,16 +9,16 @@ public class EquipoSonido extends EquipoAudiovisual implements OperableEnEvento 
     private boolean requiereOperador;
 
     public EquipoSonido(int id, String codigo, int diasArriendo,
-                        int cantidad, String estado, int watts, int cantMicrofonos, boolean requiereOperador) {
-        super(id, codigo, diasArriendo, cantidad, estado);
+                        int cantidad, String estado, int idCliente, int watts, int cantMicrofonos, boolean requiereOperador) {
+        super(id, codigo, diasArriendo, cantidad, estado, idCliente);
         setWatts(watts);
         setCantMicrofonos(cantMicrofonos);
         this.requiereOperador = requiereOperador;
     }
 
-    public EquipoSonido(String codigo, int diasArriendo,
-                        int cantidad, String estado, int watts, int cantMicrofonos, boolean requiereOperador) {
-        super(codigo, diasArriendo, cantidad, estado);
+    public EquipoSonido(String codigo, int diasArriendo, int cantidad, String estado, int idCliente,
+                        int watts, int cantMicrofonos, boolean requiereOperador) {
+        super(codigo, diasArriendo, cantidad, estado, idCliente);
         setWatts(watts);
         setCantMicrofonos(cantMicrofonos);
         this.requiereOperador = requiereOperador;
