@@ -1,23 +1,30 @@
 package cl.duoc.sonidosur.sonidosureventos.modelo;
 
+import java.util.List;
+
 public abstract class EquipoAudiovisual {
+
+    private static final List<String> estadosValidos = List.of("REGISTRADO", "ARRENDADO", "DEVUELTO");
 
     private int id;
     private String codigo;
     private int diasArriendo;
     private int cantidad;
+    private String estado;
 
-    public EquipoAudiovisual(int id, String codigo, int diasArriendo, int cantidad) {
+    public EquipoAudiovisual(int id, String codigo, int diasArriendo, int cantidad, String estado) {
         setId(id);
         setCodigo(codigo);
         setDiasArriendo(diasArriendo);
         setCantidad(cantidad);
+        setEstado(estado);
     }
 
-    public EquipoAudiovisual(String codigo, int diasArriendo, int cantidad) {
+    public EquipoAudiovisual(String codigo, int diasArriendo, int cantidad, String estado) {
         setCodigo(codigo);
         setDiasArriendo(diasArriendo);
         setCantidad(cantidad);
+        setEstado(estado);
     }
 
     public int getId() {
@@ -63,6 +70,20 @@ public abstract class EquipoAudiovisual {
         }
         this.cantidad = cantidad;
     }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        String arreglo = estado.trim().toUpperCase();
+        if (arreglo == null || !estadosValidos.contains(estado)) {
+            throw new IllegalArgumentException("Estado debe ser REGISTRADO, ARRENDADO o DEVUELTO");
+        }
+        this.estado = estado;
+    }
+
+    public abstract double calcularGamma();
 
     public abstract String getTipo();
 
