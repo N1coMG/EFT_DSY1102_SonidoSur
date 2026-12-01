@@ -1,14 +1,77 @@
 package cl.duoc.sonidosur.sonidosureventos.repository;
 
+import cl.duoc.sonidosur.sonidosureventos.conexion.ConexionBD;
 import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoAudiovisual;
+import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoIluminacion;
+import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoSonido;
+import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoVisual;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
 
     @Override
     public List<EquipoAudiovisual> obtenerTodo() throws SQLException {
-        return List.of();
+        List<EquipoAudiovisual> lista = new ArrayList<>();
+        String sql = "SELECT * FROM equipo";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql);
+             ResultSet resultado = sentencia.executeQuery()) {
+
+            while (resultado.next()) {
+                int id = resultado.getInt("id");
+                int idCliente = resultado.getInt("id_cliente");
+                int idTipoEquipo = resultado.getInt("id_tipo_equipo");
+                int idEstado = resultado.getInt("id_estado");
+                String codigo = resultado.getString("codigo");
+                int diasArriendo = resultado.getInt("dias_arriendo");
+                int cantidad = resultado.getInt("cantidad");
+                String estado = mapearEstado(idEstado);
+
+                if (idTipoEquipo == 1) {
+                    double pulgadas = resultado.getDouble("pulgadas");
+                    int idTipoCable = resultado.getInt("id_tipo_cable");
+                    String tipoCable = mapearTipoCable(idTipoCable);
+
+                    EquipoVisual equipo = new EquipoVisual(
+                            id, codigo, diasArriendo, cantidad,
+                            pulgadas, tipoCable, estado, idCliente
+                    );
+                    lista.add(equipo);
+
+                } else if (idTipoEquipo == 2) {
+                    int watts = resultado.getInt("watts");
+                    int cantMicrofonos = resultado.getInt("cant_microfonos");
+                    boolean requiereOperador = resultado.getBoolean("requiere_operador");
+
+                    EquipoSonido equipo = new EquipoSonido(
+                            id, codigo, diasArriendo, cantidad,
+                            estado, idCliente, watts, cantMicrofonos, requiereOperador
+                    );
+                    lista.add(equipo);
+
+                } else if (idTipoEquipo == 3) {
+                    int focos = resultado.getInt("focos");
+                    boolean usaDmx = resultado.getBoolean("usa_dmx");
+                    boolean requiereOperador = resultado.getBoolean("requiere_operador");
+
+                    EquipoIluminacion equipo = new EquipoIluminacion(
+                            id, codigo, diasArriendo, cantidad,
+                            estado, idCliente, focos, usaDmx, requiereOperador
+                    );
+                    lista.add(equipo);
+
+                } else {
+                    throw new SQLException("Tipo de equipo desconocido en BD: " + idTipoEquipo);
+                }
+            }
+        }
+        return lista;
     }
 
     @Override
@@ -23,7 +86,14 @@ public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        String sql = "DELETE FROM equipo WHERE id = ?";
 
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql)) {
+
+            sentencia.setInt(1, id);
+            sentencia.executeUpdate();
+        }
     }
 
     private String mapearEstado(int idEstado) throws SQLException {
