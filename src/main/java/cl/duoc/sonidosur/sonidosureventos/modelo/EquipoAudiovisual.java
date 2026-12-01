@@ -4,7 +4,7 @@ import java.util.List;
 
 public abstract class EquipoAudiovisual {
 
-    private static final List<String> estadosValidos = List.of("REGISTRADO", "ARRENDADO", "DEVUELTO");
+    private static final List<String> ESTADOS_VALIDOS = List.of("REGISTRADO", "ARRENDADO", "DEVUELTO");
 
     private int id;
     private String codigo;
@@ -77,13 +77,16 @@ public abstract class EquipoAudiovisual {
 
     public void setEstado(String estado) {
         String arreglo = estado.trim().toUpperCase();
-        if (arreglo == null || !estadosValidos.contains(estado)) {
+        if (arreglo == null || arreglo.isBlank()){
+            throw new IllegalArgumentException("Estado no puede estar vacio");
+        }
+        if (!ESTADOS_VALIDOS.contains(arreglo)) {
             throw new IllegalArgumentException("Estado debe ser REGISTRADO, ARRENDADO o DEVUELTO");
         }
-        this.estado = estado;
+        this.estado = arreglo;
     }
 
-    public abstract double calcularGamma();
+    public abstract double calcularGama();
 
     public abstract String getTipo();
 

@@ -2,8 +2,8 @@ package cl.duoc.sonidosur.sonidosureventos.modelo;
 
 public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEvento {
 
-    private static final String tipo = "Equipo Iluminación";
-    private static final int precioBase = 20000;
+    private static final String TIPO = "Equipo Iluminación";
+    private static final int PRECIO_BASE = 20000;
     private int focos;
     private boolean usaDmx;
     private boolean requiereOperador;
@@ -44,7 +44,7 @@ public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEv
     }
 
     @Override
-    public double calcularGamma(){
+    public double calcularGama(){
         int puntaje = 0;
 
         if (focos <= 5) {
@@ -72,7 +72,15 @@ public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEv
 
     @Override
     public String getTipo() {
-        return tipo;
+        return TIPO;
+    }
+
+    public boolean isRequiereOperador() {
+        return requiereOperador;
+    }
+
+    public void setRequiereOperador(boolean requiereOperador) {
+        this.requiereOperador = requiereOperador;
     }
 
     @Override
@@ -81,10 +89,15 @@ public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEv
     }
 
     @Override
-    public void activarOperador(boolean requiereOperador) {this.requiereOperador = true;}
+    public void activarOperador() {this.requiereOperador = true;}
 
     @Override
     public double calcularCostoArriendo() {
-        return (precioBase * getDiasArriendo() * getCantidad()) * calcularGamma() + (15000 * getDiasArriendo());
+        double total = (PRECIO_BASE * getDiasArriendo() * getCantidad()) * calcularGama();
+
+        if (requiereOperador) {
+            total += 15000 * getDiasArriendo();
+        }
+        return total;
     }
 }

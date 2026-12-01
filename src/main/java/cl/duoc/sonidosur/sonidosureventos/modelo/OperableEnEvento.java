@@ -4,5 +4,5 @@ public interface OperableEnEvento {
 
     boolean requiereOperador();
 
-    void activarOperador(boolean operador);
+    void activarOperador();
 }
