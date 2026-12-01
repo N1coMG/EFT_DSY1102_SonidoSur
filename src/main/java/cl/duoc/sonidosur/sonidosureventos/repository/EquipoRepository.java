@@ -5,10 +5,7 @@ import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoAudiovisual;
 import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoIluminacion;
 import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoSonido;
 import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoVisual;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -76,12 +73,123 @@ public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
 
     @Override
     public void insertar(EquipoAudiovisual equipo) throws SQLException {
+        String sql = "INSERT INTO equipo (id_cliente, id_tipo_equipo, id_estado, codigo, " +
+                "dias_arriendo, cantidad, pulgadas, id_tipo_cable, watts, " +
+                "cant_microfonos, focos, usa_dmx, requiere_operador) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql)) {
+
+            sentencia.setInt(1, equipo.getIdCliente());
+            sentencia.setInt(3, mapearIdEstado(equipo.getEstado()));
+            sentencia.setString(4, equipo.getCodigo());
+            sentencia.setInt(5, equipo.getDiasArriendo());
+            sentencia.setInt(6, equipo.getCantidad());
+
+            if (equipo instanceof EquipoVisual) {
+                EquipoVisual visual = (EquipoVisual) equipo;
+
+                sentencia.setInt(2, 1);
+                sentencia.setDouble(7, visual.getPulgadas());
+                sentencia.setInt(8, mapearIdTipoCable(visual.getTipoCable()));
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setNull(11, Types.INTEGER);
+                sentencia.setNull(12, Types.BOOLEAN);
+                sentencia.setNull(13, Types.BOOLEAN);
+
+            } else if (equipo instanceof EquipoSonido) {
+                EquipoSonido sonido = (EquipoSonido) equipo;
+
+                sentencia.setInt(2, 2);
+                sentencia.setNull(7, Types.DECIMAL);
+                sentencia.setNull(8, Types.INTEGER);
+                sentencia.setInt(9, sonido.getWatts());
+                sentencia.setInt(10, sonido.getCantMicrofonos());
+                sentencia.setNull(11, Types.INTEGER);
+                sentencia.setNull(12, Types.BOOLEAN);
+                sentencia.setNull(13, Types.BOOLEAN);
+
+            } else if (equipo instanceof EquipoIluminacion) {
+                EquipoIluminacion iluminacion = (EquipoIluminacion) equipo;
+
+                sentencia.setInt(2, 3);
+                sentencia.setNull(7, Types.DECIMAL);
+                sentencia.setNull(8, Types.INTEGER);
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setInt(11, iluminacion.getFocos());
+                sentencia.setBoolean(12, iluminacion.isUsaDmx());
+                sentencia.setBoolean(13, iluminacion.isRequiereOperador());
+
+            } else {
+                throw new IllegalArgumentException("Tipo de equipo no válido");
+            }
+
+            sentencia.executeUpdate();
+        }
     }
 
     @Override
     public void actualizar(EquipoAudiovisual equipo) throws SQLException {
+        String sql = "UPDATE equipo SET id_cliente = ?, id_tipo_equipo = ?, id_estado = ?, " +
+                "codigo = ?, dias_arriendo = ?, cantidad = ?, pulgadas = ?, " +
+                "id_tipo_cable = ?, watts = ?, cant_microfonos = ?, focos = ?, " +
+                "usa_dmx = ?, requiere_operador = ? WHERE id = ?";
 
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql)) {
+
+            sentencia.setInt(1, equipo.getIdCliente());
+            sentencia.setInt(3, mapearIdEstado(equipo.getEstado()));
+            sentencia.setString(4, equipo.getCodigo());
+            sentencia.setInt(5, equipo.getDiasArriendo());
+            sentencia.setInt(6, equipo.getCantidad());
+
+            if (equipo instanceof EquipoVisual) {
+                EquipoVisual visual = (EquipoVisual) equipo;
+
+                sentencia.setInt(2, 1);
+                sentencia.setDouble(7, visual.getPulgadas());
+                sentencia.setInt(8, mapearIdTipoCable(visual.getTipoCable()));
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setNull(11, Types.INTEGER);
+                sentencia.setNull(12, Types.BOOLEAN);
+                sentencia.setNull(13, Types.BOOLEAN);
+
+            } else if (equipo instanceof EquipoSonido) {
+                EquipoSonido sonido = (EquipoSonido) equipo;
+
+                sentencia.setInt(2, 2);
+                sentencia.setNull(7, Types.DECIMAL);
+                sentencia.setNull(8, Types.INTEGER);
+                sentencia.setInt(9, sonido.getWatts());
+                sentencia.setInt(10, sonido.getCantMicrofonos());
+                sentencia.setNull(11, Types.INTEGER);
+                sentencia.setNull(12, Types.BOOLEAN);
+                sentencia.setNull(13, Types.BOOLEAN);
+
+            } else if (equipo instanceof EquipoIluminacion) {
+                EquipoIluminacion iluminacion = (EquipoIluminacion) equipo;
+
+                sentencia.setInt(2, 3);
+                sentencia.setNull(7, Types.DECIMAL);
+                sentencia.setNull(8, Types.INTEGER);
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setInt(11, iluminacion.getFocos());
+                sentencia.setBoolean(12, iluminacion.isUsaDmx());
+                sentencia.setBoolean(13, iluminacion.isRequiereOperador());
+
+            } else {
+                throw new IllegalArgumentException("Tipo de equipo no válido");
+            }
+
+            sentencia.setInt(14, equipo.getId());
+            sentencia.executeUpdate();
+        }
     }
 
     @Override

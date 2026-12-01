@@ -34,7 +34,7 @@ public class Cliente {
     }
 
     public Cliente(int idCliente, int runCliente, String dvCliente, String nombreCliente,
-                   String apellidoCliente, String celularCliente, String emailCliente, String tipoCliente) {
+                   String apellidoCliente, String emailCliente, String tipoCliente, String celularCliente) {
         setIdCliente(idCliente);
         setRunCliente(runCliente);
         setDvCliente(dvCliente);
