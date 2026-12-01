@@ -2,7 +2,6 @@ package cl.duoc.sonidosur.sonidosureventos.repository;
 
 import cl.duoc.sonidosur.sonidosureventos.modelo.Cliente;
 import cl.duoc.sonidosur.sonidosureventos.conexion.ConexionBD;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
