@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class Cliente {
-    private static final List<String> TIPOS_PERMITIDOS = List.of("Persona", "Empresa");
+    private static final List<String> TIPOS_PERMITIDOS = List.of("PERSONA", "EMPRESA");
     private static final List<String> DOMINIOS_PERMITIDOS = List.of(
             "@gmail.com",
             "@outlook.com",

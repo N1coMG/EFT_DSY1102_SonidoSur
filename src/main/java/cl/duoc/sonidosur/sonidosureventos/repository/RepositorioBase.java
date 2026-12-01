@@ -11,5 +11,5 @@ public abstract class RepositorioBase<T> {
 
     public abstract void actualizar(T entidad) throws SQLException;
 
-    public abstract void eliminar(T entidad) throws SQLException;
+    public abstract void eliminar(int id) throws SQLException;
 }

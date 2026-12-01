@@ -23,7 +23,7 @@ public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
     }
 
     @Override
-    public void eliminar(EquipoAudiovisual equipo) throws SQLException {
+    public void eliminar(int id) throws SQLException {
 
     }
 }

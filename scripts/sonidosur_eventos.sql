@@ -81,7 +81,7 @@ CREATE TABLE equipo (
     usa_dmx           BOOLEAN       NULL,
     requiere_operador BOOLEAN       NULL,
 CONSTRAINT pk_equipo PRIMARY KEY (id),
-CONSTRAINT fk_equipo_cliente FOREIGN KEY (id_cliente) REFERENCES cliente (id),
+CONSTRAINT fk_equipo_cliente FOREIGN KEY (id_cliente) REFERENCES cliente (id) ON DELETE CASCADE,
 CONSTRAINT fk_equipo_tipo FOREIGN KEY (id_tipo_equipo) REFERENCES tipo_equipo (id_tipo_equipo),
 CONSTRAINT fk_equipo_estado FOREIGN KEY (id_estado) REFERENCES tipo_estado (id_estado),
 CONSTRAINT fk_equipo_cable FOREIGN KEY (id_tipo_cable) REFERENCES tipo_cable (id_tipo_cable),
