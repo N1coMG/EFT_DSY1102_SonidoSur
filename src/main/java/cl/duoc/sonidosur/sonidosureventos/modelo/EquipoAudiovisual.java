@@ -79,10 +79,10 @@ public abstract class EquipoAudiovisual {
     }
 
     public void setEstado(String estado) {
-        String arreglo = estado.trim().toUpperCase();
-        if (arreglo == null || arreglo.isBlank()){
+        if (estado == null || estado.isBlank()){
             throw new IllegalArgumentException("Estado no puede estar vacio");
         }
+        String arreglo = estado.trim().toUpperCase();
         if (!ESTADOS_VALIDOS.contains(arreglo)) {
             throw new IllegalArgumentException("Estado debe ser REGISTRADO, ARRENDADO o DEVUELTO");
         }

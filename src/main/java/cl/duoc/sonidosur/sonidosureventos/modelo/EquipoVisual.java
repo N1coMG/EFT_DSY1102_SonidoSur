@@ -42,10 +42,10 @@ public class EquipoVisual extends EquipoAudiovisual {
     }
 
     public void setTipoCable(String tipoCable) {
-        String arreglo = tipoCable.trim().toUpperCase();
-        if (arreglo == null || arreglo.isBlank()){
+        if (tipoCable == null || tipoCable.isBlank()){
             throw new IllegalArgumentException("El tipo de cable no puede estar vacio");
         }
+        String arreglo = tipoCable.trim().toUpperCase();
         if (!CABLES_PERMITIDOS.contains(arreglo)){
             throw new IllegalArgumentException("Tipo de cable debe ser HDMI, DP, VGA");
         }

@@ -159,10 +159,10 @@ public class Cliente {
     }
 
     public void setTipoCliente(String tipoCliente) {
-        String tipoCliLimpio = tipoCliente.trim().toUpperCase();
         if (tipoCliente == null || tipoCliente.isBlank()) {
             throw new IllegalArgumentException("Tipo Cliente no puede estar vacio");
         }
+        String tipoCliLimpio = tipoCliente.trim().toUpperCase();
         if (!TIPOS_PERMITIDOS.contains(tipoCliLimpio)) {
             throw new IllegalArgumentException("Tipo de cliente debe ser PERSONA o EMPRESA");
         }
