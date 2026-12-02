@@ -39,8 +39,14 @@ public class ClienteRepository extends RepositorioBase<Cliente>{
                 } else {
                     throw new SQLException("Tipo de Cliente desconocido en BD");
                 }
-                Cliente cliente = new Cliente(idCliente, runCliente, dvCliente, nombreCliente,
-                        apellidoCliente, celularCliente, emailCliente, tipo);
+                Cliente cliente = new Cliente(idCliente,
+                        runCliente,
+                        dvCliente,
+                        nombreCliente,
+                        apellidoCliente,
+                        emailCliente,
+                        tipo,
+                        celularCliente);
                 lista.add(cliente);
             }
         }

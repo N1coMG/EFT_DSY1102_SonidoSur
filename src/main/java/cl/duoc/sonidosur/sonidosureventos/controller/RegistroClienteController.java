@@ -30,6 +30,7 @@ public class RegistroClienteController {
     @FXML private TableColumn<Cliente, String> colCelularCliente;
     @FXML private TableColumn<Cliente, String> colCorreoCliente;
     @FXML private Button btnRegistrar;
+    @FXML private Button btnCancelarEdicion;
 
     private final ClienteRepository repo = new ClienteRepository();
 
@@ -87,17 +88,95 @@ public class RegistroClienteController {
 
     @FXML
     private void onRegistrarCliente(){
+        if (!hayRepo()) {
+            return;
+        }
 
+        Cliente cliente;
+        try {
+            cliente = crearDesdeFormulario();
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        try {
+            if (enEdicion == null) {
+                repo.insertar(cliente);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito(describir(cliente) + " registrado correctamente.");
+            } else {
+                cliente.setIdCliente(enEdicion.getIdCliente());
+                repo.actualizar(cliente);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito(describir(cliente) + " actualizado correctamente.");
+            }
+        } catch (SQLException e) {
+            mostrarError("Error en base de datos: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onEditarCliente(){
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Selecciona un cliente de la tabla para editar.");
+            return;
+        }
 
+        enEdicion = seleccionado;
+        txtRutCliente.setText(String.valueOf(seleccionado.getRunCliente()));
+        txtDVCliente.setText(seleccionado.getDvCliente());
+        txtNombreCliente.setText(seleccionado.getNombreCliente());
+        txtApellidoCliente.setText(seleccionado.getApellidoCliente());
+        cmbTipoCliente.setValue(seleccionado.getTipoCliente());
+        txtCelularCliente.setText(seleccionado.getCelularCliente());
+        txtEmailCliente.setText(seleccionado.getEmailCliente());
+
+        if (btnRegistrar != null) {
+            btnRegistrar.setText("Guardar cambios");
+        }
+
+        if (btnRegistrar != null) {
+            btnRegistrar.setText("Guardar cambios");
+        }
+        if (btnCancelarEdicion != null) {
+            btnCancelarEdicion.setDisable(false);
+        }
+        txtRutCliente.requestFocus();
+        mostrarInfo("Editando " + describir(seleccionado) + ". Modifica los datos y presiona Guardar cambios.");
+    }
+
+    @FXML
+    private void onCancelarEdicion() {
+        limpiarFormulario();
+        mostrarInfo("Edición cancelada.");
     }
 
     @FXML
     private void onEliminarCliente(){
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Selecciona un cliente de la tabla para editar.");
+            return;
+        }
 
+        enEdicion = seleccionado;
+        txtRutCliente.setText(String.valueOf(seleccionado.getRunCliente()));
+        txtDVCliente.setText(seleccionado.getDvCliente());
+        txtNombreCliente.setText(seleccionado.getNombreCliente());
+        txtApellidoCliente.setText(seleccionado.getApellidoCliente());
+        cmbTipoCliente.setValue(seleccionado.getTipoCliente());
+        txtCelularCliente.setText(seleccionado.getCelularCliente());
+        txtEmailCliente.setText(seleccionado.getEmailCliente());
+
+        if (btnRegistrar != null) {
+            btnRegistrar.setText("Guardar cambios");
+        }
+        txtRutCliente.requestFocus();
+        mostrarInfo("Editando " + describir(seleccionado) + ". Modifica los datos y presiona Guardar cambios.");
     }
 
     private boolean hayRepo() {
@@ -156,6 +235,9 @@ public class RegistroClienteController {
         txtEmailCliente.clear();
         if (btnRegistrar != null) {
             btnRegistrar.setText("Registrar");
+        }
+        if (btnCancelarEdicion != null) {
+            btnCancelarEdicion.setDisable(true);
         }
         tablaClientes.getSelectionModel().clearSelection();
     }

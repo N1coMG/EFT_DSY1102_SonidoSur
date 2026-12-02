@@ -104,7 +104,12 @@
                            <children>
                               <HBox alignment="CENTER_RIGHT" prefHeight="63.0" prefWidth="173.0">
                                  <children>
-                                    <Button mnemonicParsing="false" onAction="#onRegistrarCliente" prefHeight="27.0" prefWidth="99.0" text="Registrar">
+                                    <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrarCliente" prefHeight="27.0" prefWidth="99.0" text="Registrar">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Button>
+                                    <Button fx:id="btnCancelarEdicion" disable="true" mnemonicParsing="false" onAction="#onCancelarEdicion" prefHeight="27.0" prefWidth="130.0" text="Cancelar edición">
                                        <font>
                                           <Font size="13.0" />
                                        </font>
