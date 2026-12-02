@@ -1,4 +1,4 @@
 package cl.duoc.sonidosur.sonidosureventos.controller;
 
-public class RegistroController {
+public class RegistroClienteController {
 }

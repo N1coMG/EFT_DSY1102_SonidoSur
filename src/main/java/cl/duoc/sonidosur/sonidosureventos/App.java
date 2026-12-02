@@ -9,7 +9,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("view-registro.fxml"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("inicio-view.fxml"));
         Scene scene = new Scene(loader.load());
         stage.setTitle("Registro arriendo equipo audio visual");
         stage.setScene(scene);
