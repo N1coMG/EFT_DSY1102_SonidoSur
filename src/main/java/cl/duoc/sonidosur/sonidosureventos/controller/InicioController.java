@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
@@ -40,12 +39,8 @@ public class InicioController {
             Parent root = loader.load();
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            double ancho = stage.getWidth() > 0 ? stage.getWidth() : 1024;
-            double alto = stage.getHeight() > 0 ? stage.getHeight() : 680;
-
             stage.setTitle(titulo);
-            stage.setScene(new Scene(root, ancho, alto));
-            stage.show();
+            stage.getScene().setRoot(root);
         } catch (IOException e) {
             throw new RuntimeException("Error al cargar la vista: " + rutaFxml, e);
         }

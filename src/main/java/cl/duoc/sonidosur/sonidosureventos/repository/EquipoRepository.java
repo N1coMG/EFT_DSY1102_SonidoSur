@@ -7,9 +7,25 @@ import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoSonido;
 import cl.duoc.sonidosur.sonidosureventos.modelo.EquipoVisual;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
+
+    public Map<Integer, Long> contarArriendosPorCliente() throws SQLException {
+        Map<Integer, Long> cantidades = new HashMap<>();
+        String sql = "SELECT id_cliente, COUNT(*) AS total FROM equipo GROUP BY id_cliente";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql);
+             ResultSet resultado = sentencia.executeQuery()) {
+            while (resultado.next()) {
+                cantidades.put(resultado.getInt("id_cliente"), resultado.getLong("total"));
+            }
+        }
+        return cantidades;
+    }
 
     @Override
     public List<EquipoAudiovisual> obtenerTodo() throws SQLException {
@@ -109,7 +125,7 @@ public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
                 sentencia.setInt(10, sonido.getCantMicrofonos());
                 sentencia.setNull(11, Types.INTEGER);
                 sentencia.setNull(12, Types.BOOLEAN);
-                sentencia.setNull(13, Types.BOOLEAN);
+                sentencia.setBoolean(13, sonido.isRequiereOperador());
 
             } else if (equipo instanceof EquipoIluminacion) {
                 EquipoIluminacion iluminacion = (EquipoIluminacion) equipo;
@@ -169,7 +185,7 @@ public class EquipoRepository extends RepositorioBase<EquipoAudiovisual> {
                 sentencia.setInt(10, sonido.getCantMicrofonos());
                 sentencia.setNull(11, Types.INTEGER);
                 sentencia.setNull(12, Types.BOOLEAN);
-                sentencia.setNull(13, Types.BOOLEAN);
+                sentencia.setBoolean(13, sonido.isRequiereOperador());
 
             } else if (equipo instanceof EquipoIluminacion) {
                 EquipoIluminacion iluminacion = (EquipoIluminacion) equipo;

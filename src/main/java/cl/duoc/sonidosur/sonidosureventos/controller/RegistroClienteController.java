@@ -2,18 +2,21 @@ package cl.duoc.sonidosur.sonidosureventos.controller;
 
 import cl.duoc.sonidosur.sonidosureventos.modelo.Cliente;
 import cl.duoc.sonidosur.sonidosureventos.repository.ClienteRepository;
+import cl.duoc.sonidosur.sonidosureventos.repository.EquipoRepository;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
+import java.util.Map;
 
 public class RegistroClienteController {
     @FXML private MenuButton menuNavegacion;
@@ -25,6 +28,8 @@ public class RegistroClienteController {
     @FXML private TextField txtCelularCliente;
     @FXML private TextField txtEmailCliente;
     @FXML private TableView<Cliente> tablaClientes;
+    @FXML private TableColumn<Cliente, Number> colIdCliente;
+    @FXML private TableColumn<Cliente, Number> colArriendosCliente;
     @FXML private TableColumn<Cliente, String> colNombreCliente;
     @FXML private TableColumn<Cliente, String> colTipoCliente;
     @FXML private TableColumn<Cliente, String> colCelularCliente;
@@ -37,6 +42,8 @@ public class RegistroClienteController {
 
     private final ClienteRepository repo = new ClienteRepository();
 
+    private final EquipoRepository equipoRepo = new EquipoRepository();
+    private Map<Integer, Long> arriendosPorCliente = Map.of();
     private Cliente enEdicion;
 
     private static final String RUTA_BASE = "/cl/duoc/sonidosur/sonidosureventos/";
@@ -56,6 +63,9 @@ public class RegistroClienteController {
 
         menuNavegacion.getItems().setAll(itemInicio, itemClientes, itemArriendos);
 
+        colIdCliente.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getIdCliente()));
+        colArriendosCliente.setCellValueFactory(c ->
+                new SimpleLongProperty(arriendosPorCliente.getOrDefault(c.getValue().getIdCliente(), 0L)));
         colNombreCliente.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getNombreCliente() + " " + c.getValue().getApellidoCliente()));
         colTipoCliente.setCellValueFactory(c ->
@@ -79,11 +89,8 @@ public class RegistroClienteController {
         try {
             Parent root = new FXMLLoader(recurso).load();
             Stage stage = (Stage) menuNavegacion.getScene().getWindow();
-            double ancho = stage.getWidth() > 0 ? stage.getWidth() : 1024;
-            double alto = stage.getHeight() > 0 ? stage.getHeight() : 680;
-
             stage.setTitle(titulo);
-            stage.setScene(new Scene(root, ancho, alto));
+            stage.getScene().setRoot(root);
         } catch (IOException e) {
             throw new RuntimeException("Error al cambiar a la vista: " + rutaFxml, e);
         }
@@ -177,7 +184,8 @@ public class RegistroClienteController {
             return;
         }
 
-        if (!confirmarOperacion("Eliminar cliente", "¿Deseas eliminar a " + describir(seleccionado) + "?")) {
+        if (!confirmarOperacion("Eliminar cliente", "¿Deseas eliminar a " + describir(seleccionado) + "?\n\n"
+                + "También se eliminarán todos los arriendos asociados a este cliente.")) {
             return;
         }
 
@@ -196,7 +204,7 @@ public class RegistroClienteController {
         if (repo == null) {
             mostrarError("Aún no hay una instancia de ClienteRepository asignada en RegistroClienteController.");
             return false;
-        }
+        }   
         return true;
     }
 
@@ -206,6 +214,7 @@ public class RegistroClienteController {
             return;
         }
         try {
+            arriendosPorCliente = equipoRepo.contarArriendosPorCliente();
             tablaClientes.setItems(FXCollections.observableArrayList(repo.obtenerTodo()));
         } catch (SQLException e) {
             tablaClientes.getItems().clear();

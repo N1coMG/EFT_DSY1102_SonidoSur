@@ -2,7 +2,7 @@ package cl.duoc.sonidosur.sonidosureventos.modelo;
 
 public class EquipoIluminacion extends EquipoAudiovisual implements OperableEnEvento {
 
-    private static final String TIPO = "Equipo Iluminación";
+    public static final String TIPO = "Equipo Iluminación";
     private static final int PRECIO_BASE = 20000;
     private int focos;
     private boolean usaDmx;

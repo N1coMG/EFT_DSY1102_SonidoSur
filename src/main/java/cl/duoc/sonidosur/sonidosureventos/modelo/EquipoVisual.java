@@ -6,7 +6,7 @@ public class EquipoVisual extends EquipoAudiovisual {
 
     private static final List<String> CABLES_PERMITIDOS = List.of("HDMI", "DP", "VGA");
 
-    private static final String TIPO = "Equipo Visual";
+    public static final String TIPO = "Equipo Visual";
     private static final int PRECIO_BASE = 25000;
     private double pulgadas;
     private String tipoCable;
