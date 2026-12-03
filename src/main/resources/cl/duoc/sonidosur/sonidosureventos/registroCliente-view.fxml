@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -19,12 +20,160 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: linear-gradient(to bottom right, #1b2230, #0d1017);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonidosur.sonidosureventos.controller.RegistroClienteController">
+   <stylesheets>
+      <String fx:value="data:text/css,
+         .cliente-accion,
+         .cliente-tipo {
+             -fx-background-color: transparent;
+             -fx-background-radius: 6;
+             -fx-border-color: %23475569;
+             -fx-border-radius: 6;
+             -fx-border-width: 1;
+             -fx-font-size: 13px;
+             -fx-font-weight: bold;
+             -fx-cursor: hand;
+         }
+         .cliente-accion {
+             -fx-text-fill: %23e2e8f0;
+             -fx-padding: 5 12;
+         }
+         .cliente-accion:hover,
+         .cliente-tipo:hover {
+             -fx-background-color: %23263347;
+         }
+         .cliente-accion:focused,
+         .cliente-tipo:focused,
+         .cliente-tipo:showing {
+             -fx-border-color: %2393c5fd;
+         }
+         .cliente-accion:pressed {
+             -fx-background-color: %23334155;
+         }
+         .cliente-tipo > .list-cell {
+             -fx-background-color: transparent;
+             -fx-text-fill: %23e2e8f0;
+         }
+         .cliente-tipo > .arrow-button > .arrow {
+             -fx-background-color: %23e2e8f0;
+         }
+         .cliente-tipo .combo-box-popup > .list-view {
+             -fx-background-color: %231b2230;
+             -fx-border-color: %23475569;
+         }
+         .cliente-tipo .combo-box-popup .list-cell {
+             -fx-background-color: %231b2230;
+             -fx-text-fill: %23e2e8f0;
+         }
+         .cliente-tipo .combo-box-popup .list-cell:filled:hover,
+         .cliente-tipo .combo-box-popup .list-cell:filled:selected {
+             -fx-background-color: %23334155;
+         }
+         .cliente-menu {
+             -fx-background-color: transparent;
+             -fx-cursor: hand;
+             -fx-font-size: 20px;
+             -fx-font-weight: bold;
+         }
+         .cliente-menu > .label {
+             -fx-text-fill: %23e2e8f0;
+         }
+         .cliente-menu > .arrow-button > .arrow {
+             -fx-background-color: %23e2e8f0;
+         }
+         .cliente-menu:hover > .label,
+         .cliente-menu:focused > .label,
+         .cliente-menu:showing > .label {
+             -fx-text-fill: %2393c5fd;
+         }
+         .context-menu {
+             -fx-background-color: %231b2230;
+             -fx-background-radius: 6;
+             -fx-border-color: %23475569;
+             -fx-border-radius: 6;
+             -fx-padding: 5;
+         }
+         .context-menu .menu-item {
+             -fx-background-radius: 4;
+             -fx-padding: 7 12;
+             -fx-cursor: hand;
+         }
+         .context-menu .menu-item > .label {
+             -fx-text-fill: %23e2e8f0;
+             -fx-font-size: 13px;
+         }
+         .context-menu .menu-item:focused {
+             -fx-background-color: %23334155;
+         }
+
+         .cliente-tabla {
+             -fx-background-color: %231b2230;
+             -fx-background-radius: 6;
+             -fx-border-color: %23475569;
+             -fx-border-radius: 6;
+             -fx-padding: 1;
+         }
+
+         .cliente-tabla .column-header-background {
+             -fx-background-color: %23263347;
+             -fx-background-radius: 5 5 0 0;
+         }
+
+         .cliente-tabla .column-header,
+         .cliente-tabla .filler,
+         .cliente-tabla .corner {
+             -fx-background-color: transparent;
+         }
+
+         .cliente-tabla .column-header {
+             -fx-border-color: transparent %23475569 %23475569 transparent;
+             -fx-padding: 4 6;
+         }
+
+         .cliente-tabla .column-header .label {
+             -fx-text-fill: %23e2e8f0;
+             -fx-font-weight: bold;
+         }
+
+         .cliente-tabla .column-header .arrow {
+             -fx-background-color: %2393c5fd;
+         }
+
+         .cliente-tabla .table-row-cell {
+             -fx-background-color: %231b2230;
+         }
+
+         .cliente-tabla .table-row-cell:odd:filled {
+             -fx-background-color: %23212b3b;
+         }
+
+         .cliente-tabla .table-row-cell:filled:hover {
+             -fx-background-color: %23263347;
+         }
+
+         .cliente-tabla .table-row-cell:filled:selected {
+             -fx-background-color: %23334155;
+         }
+
+         .cliente-tabla .table-cell {
+             -fx-text-fill: %23e2e8f0;
+             -fx-border-color: transparent %232f3e52 transparent transparent;
+         }
+
+         .cliente-tabla .table-row-cell:empty .table-cell {
+             -fx-border-color: transparent;
+         }
+
+         .cliente-tabla .placeholder .label {
+             -fx-text-fill: %23cbd5e1;
+         }
+      " />
+   </stylesheets>
    <children>
       <BorderPane layoutX="365.0" layoutY="162.0" prefHeight="600.0" prefWidth="900.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER_RIGHT">
                <children>
-                  <MenuButton fx:id="menuNavegacion" alignment="CENTER" mnemonicParsing="false" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: transparent; -fx-text-fill: #f; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand;" text="=" textFill="WHITE">
+                  <MenuButton fx:id="menuNavegacion" styleClass="cliente-menu" alignment="CENTER" mnemonicParsing="false" prefHeight="100.0" prefWidth="90.0" text="=">
                     <items>
                       <MenuItem mnemonicParsing="false" text="Action 1" />
                       <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -97,25 +246,22 @@
                         <TextField fx:id="txtDVCliente" promptText="digito verficador de rut" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <TextField fx:id="txtNombreCliente" promptText="ej: Pablo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                         <TextField fx:id="txtApellidoCliente" promptText="ej: Perez" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <ComboBox fx:id="cmbTipoCliente" prefHeight="27.0" prefWidth="175.0" promptText="tipo de cliente" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <ComboBox styleClass="cliente-tipo" fx:id="cmbTipoCliente" prefHeight="27.0" prefWidth="175.0" promptText="tipo de cliente" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <TextField fx:id="txtCelularCliente" promptText="ej: 9 1234 5678" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                         <TextField fx:id="txtEmailCliente" promptText="ej: pablo.perez@gmail.com" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                         <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
                            <children>
-                              <HBox alignment="CENTER_RIGHT" prefHeight="63.0" prefWidth="173.0">
+                              <VBox alignment="CENTER_RIGHT" spacing="8.0">
                                  <children>
-                                    <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrarCliente" prefHeight="27.0" prefWidth="99.0" text="Registrar">
+                                    <Button styleClass="cliente-accion" fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrarCliente" prefHeight="27.0" prefWidth="99.0" text="Registrar">
                                        <font>
                                           <Font size="13.0" />
                                        </font>
                                     </Button>
-                                    <Button fx:id="btnCancelarEdicion" disable="true" mnemonicParsing="false" onAction="#onCancelarEdicion" prefHeight="27.0" prefWidth="130.0" text="Cancelar edición">
-                                       <font>
-                                          <Font size="13.0" />
-                                       </font>
-                                    </Button>
+                                    <Button styleClass="cliente-accion" fx:id="btnGuardarCambios" managed="false" visible="false" mnemonicParsing="false" onAction="#onGuardarCambios" text="Guardar cambios" />
+                                    <Button styleClass="cliente-accion" fx:id="btnCancelarEdicion" managed="false" visible="false" mnemonicParsing="false" onAction="#onCancelarEdicion" text="Cancelar edición" />
                                  </children>
-                              </HBox>
+                              </VBox>
                            </children>
                         </VBox>
                      </children>
@@ -123,7 +269,7 @@
                   <Separator orientation="VERTICAL" prefHeight="450.0" prefWidth="40.0" visible="false" />
                   <VBox prefHeight="450.0" prefWidth="492.0">
                      <children>
-                        <TableView fx:id="tablaClientes" prefHeight="413.0" prefWidth="493.0">
+                        <TableView fx:id="tablaClientes" styleClass="cliente-tabla" prefHeight="413.0" prefWidth="493.0">
                           <columns>
                             <TableColumn fx:id="colNombreCliente" prefWidth="129.391297519207" text="Nombre" />
                               <TableColumn fx:id="colTipoCliente" prefWidth="91.82614135742188" text="Tipo" />
@@ -133,13 +279,13 @@
                         </TableView>
                         <HBox alignment="CENTER_LEFT" prefHeight="45.0" prefWidth="457.0">
                            <children>
-                              <Button mnemonicParsing="false" onAction="#onEditarCliente" prefHeight="28.0" prefWidth="100.0" text="Editar">
+                              <Button styleClass="cliente-accion" fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="28.0" prefWidth="100.0" text="Eliminar">
                                  <font>
                                     <Font size="13.0" />
                                  </font>
                               </Button>
                               <Separator orientation="VERTICAL" prefHeight="41.0" prefWidth="13.0" visible="false" />
-                              <Button mnemonicParsing="false" onAction="#onEliminarCliente" prefHeight="28.0" prefWidth="100.0" text="Eliminar">
+                              <Button styleClass="cliente-accion" fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditarCliente" prefHeight="28.0" prefWidth="100.0" text="Editar">
                                  <font>
                                     <Font size="13.0" />
                                  </font>

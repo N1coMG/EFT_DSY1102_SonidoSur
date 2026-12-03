@@ -31,6 +31,9 @@ public class RegistroClienteController {
     @FXML private TableColumn<Cliente, String> colCorreoCliente;
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelarEdicion;
+    @FXML private Button btnEditar;
+    @FXML private Button btnEliminar;
+    @FXML private Button btnGuardarCambios;
 
     private final ClienteRepository repo = new ClienteRepository();
 
@@ -87,7 +90,18 @@ public class RegistroClienteController {
     }
 
     @FXML
-    private void onRegistrarCliente(){
+    private void onRegistrarCliente() {
+        guardarCliente(null);
+    }
+
+    @FXML
+    private void onGuardarCambios() {
+        if (enEdicion != null) {
+            guardarCliente(enEdicion);
+        }
+    }
+
+    private void guardarCliente(Cliente clienteOriginal) {
         if (!hayRepo()) {
             return;
         }
@@ -100,22 +114,27 @@ public class RegistroClienteController {
             return;
         }
 
+        String resultado;
         try {
-            if (enEdicion == null) {
+            if (clienteOriginal == null) {
+                if (!confirmarOperacion("Registrar cliente", "¿Deseas registrar a " + describir(cliente) + "?")) {
+                    return;
+                }
                 repo.insertar(cliente);
-                cargarTabla();
-                limpiarFormulario();
-                mostrarExito(describir(cliente) + " registrado correctamente.");
+                resultado = " registrado correctamente.";
             } else {
-                cliente.setIdCliente(enEdicion.getIdCliente());
+                cliente.setIdCliente(clienteOriginal.getIdCliente());
                 repo.actualizar(cliente);
-                cargarTabla();
-                limpiarFormulario();
-                mostrarExito(describir(cliente) + " actualizado correctamente.");
+                resultado = " actualizado correctamente.";
             }
         } catch (SQLException e) {
             mostrarError("Error en base de datos: " + e.getMessage());
+            return;
         }
+
+        limpiarFormulario();
+        cargarTabla();
+        mostrarExito(describir(cliente) + resultado);
     }
 
     @FXML
@@ -135,16 +154,7 @@ public class RegistroClienteController {
         txtCelularCliente.setText(seleccionado.getCelularCliente());
         txtEmailCliente.setText(seleccionado.getEmailCliente());
 
-        if (btnRegistrar != null) {
-            btnRegistrar.setText("Guardar cambios");
-        }
-
-        if (btnRegistrar != null) {
-            btnRegistrar.setText("Guardar cambios");
-        }
-        if (btnCancelarEdicion != null) {
-            btnCancelarEdicion.setDisable(false);
-        }
+        actualizarBotones();
         txtRutCliente.requestFocus();
         mostrarInfo("Editando " + describir(seleccionado) + ". Modifica los datos y presiona Guardar cambios.");
     }
@@ -156,27 +166,30 @@ public class RegistroClienteController {
     }
 
     @FXML
-    private void onEliminarCliente(){
-        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            mostrarError("Selecciona un cliente de la tabla para editar.");
+    private void onEliminarCliente() {
+        if (!hayRepo()) {
             return;
         }
 
-        enEdicion = seleccionado;
-        txtRutCliente.setText(String.valueOf(seleccionado.getRunCliente()));
-        txtDVCliente.setText(seleccionado.getDvCliente());
-        txtNombreCliente.setText(seleccionado.getNombreCliente());
-        txtApellidoCliente.setText(seleccionado.getApellidoCliente());
-        cmbTipoCliente.setValue(seleccionado.getTipoCliente());
-        txtCelularCliente.setText(seleccionado.getCelularCliente());
-        txtEmailCliente.setText(seleccionado.getEmailCliente());
-
-        if (btnRegistrar != null) {
-            btnRegistrar.setText("Guardar cambios");
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Selecciona un cliente de la tabla para eliminar.");
+            return;
         }
-        txtRutCliente.requestFocus();
-        mostrarInfo("Editando " + describir(seleccionado) + ". Modifica los datos y presiona Guardar cambios.");
+
+        if (!confirmarOperacion("Eliminar cliente", "¿Deseas eliminar a " + describir(seleccionado) + "?")) {
+            return;
+        }
+
+        try {
+            repo.eliminar(seleccionado.getIdCliente());
+        } catch (SQLException e) {
+            mostrarError("Error en base de datos: " + e.getMessage());
+            return;
+        }
+
+        cargarTabla();
+        mostrarExito(describir(seleccionado) + " eliminado correctamente.");
     }
 
     private boolean hayRepo() {
@@ -216,6 +229,16 @@ public class RegistroClienteController {
         mostrarAlerta(Alert.AlertType.ERROR, "Error", mensaje);
     }
 
+    private boolean confirmarOperacion(String titulo, String mensaje) {
+        ButtonType si = new ButtonType("Sí", ButtonBar.ButtonData.YES);
+        ButtonType no = new ButtonType("No", ButtonBar.ButtonData.NO);
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, si, no);
+        alerta.initOwner(tablaClientes.getScene().getWindow());
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        return alerta.showAndWait().orElse(no) == si;
+    }
+
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
@@ -233,40 +256,46 @@ public class RegistroClienteController {
         cmbTipoCliente.setValue(null);
         txtCelularCliente.clear();
         txtEmailCliente.clear();
-        if (btnRegistrar != null) {
-            btnRegistrar.setText("Registrar");
-        }
-        if (btnCancelarEdicion != null) {
-            btnCancelarEdicion.setDisable(true);
-        }
+        actualizarBotones();
         tablaClientes.getSelectionModel().clearSelection();
     }
 
+    private void actualizarBotones() {
+        boolean editando = enEdicion != null;
+        btnRegistrar.setVisible(!editando);
+        btnRegistrar.setManaged(!editando);
+        btnGuardarCambios.setVisible(editando);
+        btnGuardarCambios.setManaged(editando);
+        btnCancelarEdicion.setVisible(editando);
+        btnCancelarEdicion.setManaged(editando);
+        btnEditar.setDisable(editando);
+        btnEliminar.setDisable(editando);
+        tablaClientes.setDisable(editando);
+    }
+
     private Cliente crearDesdeFormulario() {
-        int run = leerEntero(txtRutCliente.getText(), "RUT: debe ser un número entero sin dígito verificador.");
+        int run = leerRut(txtRutCliente.getText());
         String dv = txtDVCliente.getText();
         String nombre = txtNombreCliente.getText();
         String apellido = txtApellidoCliente.getText();
         String tipo = cmbTipoCliente.getValue();
-        if (tipo == null || tipo.isBlank()) {
-            throw new IllegalArgumentException("Selecciona el tipo de cliente.");
-        }
         String celular = txtCelularCliente.getText() != null ? txtCelularCliente.getText().replaceAll("\\s+", "") : "";
         String email = txtEmailCliente.getText();
 
         return new Cliente(run, dv, nombre, apellido, email, tipo, celular);
     }
 
-    private int leerEntero(String texto, String mensajeError) {
-        if (texto == null || texto.isBlank()) {
-            throw new IllegalArgumentException(mensajeError);
+    private int leerRut(String texto) {
+        String rut = texto == null ? "" : texto.trim();
+        if (!rut.matches("[0-9]+")) {
+            throw new IllegalArgumentException("El RUT debe contener solo números, sin puntos ni dígito verificador.");
         }
-        try {
-            return Integer.parseInt(texto.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(mensajeError);
+        if (rut.length() < 8) {
+            throw new IllegalArgumentException("El RUT numérico debe tener al menos 8 dígitos.");
         }
+        if (rut.length() > 8) {
+            throw new IllegalArgumentException("El RUT numérico debe tener como máximo 8 dígitos.");
+        }
+        return Integer.parseInt(rut);
     }
-
-
 }

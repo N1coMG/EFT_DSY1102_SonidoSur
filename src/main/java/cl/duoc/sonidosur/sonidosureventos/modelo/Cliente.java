@@ -27,10 +27,19 @@ public class Cliente {
         setRunCliente(runCliente);
         setDvCliente(dvCliente);
         setNombreCliente(nombreCliente);
+        validarNombrePersonal(this.nombreCliente, "El nombre");
         setApellidoCliente(apellidoCliente);
-        setEmailCliente(emailCliente);
+        validarNombrePersonal(this.apellidoCliente, "El apellido");
         setTipoCliente(tipoCliente);
         setCelularCliente(celularCliente);
+        setEmailCliente(emailCliente);
+        if (this.emailCliente.length() > 100) {
+            throw new IllegalArgumentException("El correo electrónico admite hasta 100 caracteres.");
+        }
+        String usuarioCorreo = this.emailCliente.substring(0, this.emailCliente.indexOf('@'));
+        if (!usuarioCorreo.matches("[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*")) {
+            throw new IllegalArgumentException("El formato del correo electrónico no es válido.");
+        }
     }
 
     public Cliente(int idCliente, int runCliente, String dvCliente, String nombreCliente,
@@ -43,6 +52,12 @@ public class Cliente {
         setEmailCliente(emailCliente);
         setTipoCliente(tipoCliente);
         setCelularCliente(celularCliente);
+    }
+
+    private static void validarNombrePersonal(String valor, String campo) {
+        if (!valor.matches("\\p{L}\\p{M}*(?:[ '\\-’]?\\p{L}\\p{M}*)*")) {
+            throw new IllegalArgumentException(campo + " solo admite letras, espacios, guiones y apóstrofos.");
+        }
     }
 
     public int getIdCliente() {
@@ -160,7 +175,7 @@ public class Cliente {
 
     public void setTipoCliente(String tipoCliente) {
         if (tipoCliente == null || tipoCliente.isBlank()) {
-            throw new IllegalArgumentException("Tipo Cliente no puede estar vacio");
+            throw new IllegalArgumentException("Selecciona el tipo de cliente.");
         }
         String tipoCliLimpio = tipoCliente.trim().toUpperCase();
         if (!TIPOS_PERMITIDOS.contains(tipoCliLimpio)) {

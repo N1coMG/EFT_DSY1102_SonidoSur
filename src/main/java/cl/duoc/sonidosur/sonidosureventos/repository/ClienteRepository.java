@@ -68,13 +68,7 @@ public class ClienteRepository extends RepositorioBase<Cliente>{
             sentencia.setString(6, cliente.getCelularCliente());
             sentencia.setString(7, cliente.getEmailCliente());
 
-            if ("PERSONA".equals(cliente.getTipoCliente())) {
-                sentencia.setInt(1, 1);
-            } else if ("EMPRESA".equals(cliente.getTipoCliente())) {
-                sentencia.setInt(1, 2);
-            } else {
-                throw new IllegalArgumentException("Tipo de cliente no valido");
-            }
+            sentencia.setInt(1, obtenerIdTipoCliente(cliente));
             sentencia.executeUpdate();
         }
     }
@@ -82,7 +76,7 @@ public class ClienteRepository extends RepositorioBase<Cliente>{
     @Override
     public void actualizar(Cliente cliente) throws SQLException {
         String sql = "UPDATE cliente SET rut_cliente = ?, dv_cliente = ?, nombre_cli = ?, " +
-                "apellido_cli = ?, celular_cliente = ?, correo_electronico = ? " +
+                "apellido_cli = ?, celular_cliente = ?, correo_electronico = ?, id_tipo_cliente = ? " +
                 "WHERE id = ?";
 
         try (Connection conn = ConexionBD.getConnection();
@@ -95,9 +89,20 @@ public class ClienteRepository extends RepositorioBase<Cliente>{
             sentencia.setString(5, cliente.getCelularCliente());
             sentencia.setString(6, cliente.getEmailCliente());
 
-            sentencia.setInt(7, cliente.getIdCliente());
+            sentencia.setInt(7, obtenerIdTipoCliente(cliente));
+            sentencia.setInt(8, cliente.getIdCliente());
             sentencia.executeUpdate();
         }
+    }
+
+    private int obtenerIdTipoCliente(Cliente cliente) {
+        if ("PERSONA".equals(cliente.getTipoCliente())) {
+            return 1;
+        }
+        if ("EMPRESA".equals(cliente.getTipoCliente())) {
+            return 2;
+        }
+        throw new IllegalArgumentException("Tipo de cliente no válido");
     }
 
     @Override
